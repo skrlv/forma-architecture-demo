@@ -151,3 +151,36 @@ p { text-wrap: pretty; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.ui-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -.13em;
+  flex: none;
+}
+.round-arrow .ui-icon, .project-arrow .ui-icon { width: .8em; height: .8em; }
+.dialog-close { display: grid; place-items: center; }
+.dialog-close .ui-icon { width: 19px; height: 19px; }
+@media (max-width: 850px) {
+  .header-contact, .desktop-nav a, .filter, .project-card-header h3 button,
+  .download-brief, .dialog-navigation button { min-height: 44px; }
+  .desktop-nav a, .projects-note .text-link, .footer-top .text-link,
+  .footer-bottom a { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; }
+  .filter { font-size: 12px; }
+  .dialog-close { width: 44px; height: 44px; margin-bottom: -56px; }
+}
+@media (max-width: 700px) {
+  .menu-toggle { width: 44px; min-height: 44px; justify-content: center; align-items: flex-end; }
+  .mobile-nav { top: 100%; gap: 0; padding-block: 8px; }
+  .mobile-nav a { min-height: 44px; display: flex; align-items: center; gap: .45em; }
+  .footer-top .text-link { justify-content: flex-end; }
+}
+@media (max-width: 440px) {
+  .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; }
+  .filters .filter { text-align: left; }
+  .form-row { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+}
+@media (max-width: 700px) {
+  .header .logo, .footer-top .logo { padding-block: 4px; }
+}
