@@ -12,8 +12,6 @@
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
-  <link rel="stylesheet" href="assets/studio/scene.css">
-  <script type="module" src="assets/studio/scene.js"></script>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -33,17 +31,16 @@
         <p>Шесть проектов бюро «Форма». Частные дома, жилые интерьеры и общественные пространства.</p>
         <a href="#projects">Смотреть проекты <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#se"/></svg></a>
       </div>
-            <button class="drawing-project" type="button" data-project="quiet-geometry">
-        <img src="assets/architecture-540.webp" width="68" height="52" alt=""><span>Тихая геометрия<small>Частный дом · 240 м²</small></span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#ne"/></svg>
+    </div>
+    <div class="architecture-feature">
+      <picture>
+        <source media="(max-width: 540px) and (max-aspect-ratio: 3/4)" srcset="assets/architecture-portrait-480.webp 480w, assets/architecture-portrait-680.webp 680w, assets/architecture-portrait-996.webp 996w" sizes="max(88vw, calc(83svh - 235px))">
+        <img src="assets/architecture-920.webp" srcset="assets/architecture-540.webp 540w, assets/architecture-920.webp 920w, assets/architecture-1360.webp 1360w, assets/architecture-1800.webp 1800w" sizes="92vw" alt="Двухэтажный дом «Тихая геометрия» с освещённой террасой и деревом во дворе" width="1800" height="1200" fetchpriority="high">
+      </picture>
+      <button class="drawing-project" type="button" data-project="quiet-geometry">
+        <span>Тихая геометрия<small>Частный дом · 240 м²</small></span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#ne"/></svg>
       </button>
     </div>
-    <portfolio-model class="model-stage scene-forma" data-title="Прибрежная вилла" data-film="orbit.mp4" data-embed="7aa1124e2f0a4013a16f61404deb8259">
-          <a class="model-launch" href="https://sketchfab.com/3d-models/modern-coastal-hillside-villa-7aa1124e2f0a4013a16f61404deb8259" aria-label="Осмотреть виллу в интерактивном просмотре">
-            <span class="model-visual"><img class="model-poster" src="assets/studio/poster.webp" alt="Прибрежная вилла" width="960" height="640" fetchpriority="high" /></span>
-            <span class="model-action"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 2.8 8.4 4.8v8.8L12 21.2l-8.4-4.8V7.6L12 2.8Zm0 9.3 8.2-4.5M12 12.1 3.8 7.6m8.2 4.5v8.7"/></svg> Осмотреть виллу<span class="model-dimension" aria-hidden="true">3D</span></span>
-          </a>
-          <div class="model-caption"><span>Архитектурный референс · Прибрежная вилла</span><span class="model-credit"><a href="https://sketchfab.com/visthetique" target="_blank" rel="noopener noreferrer">Visthétique</a><span aria-hidden="true">·</span><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span></div>
-        </portfolio-model>
   </section>
   <section class="intro section-wrap" id="approach" aria-labelledby="intro-title">
     <div class="section-label"><span>01 / БЮРО</span><span class="orange-square"></span></div>
