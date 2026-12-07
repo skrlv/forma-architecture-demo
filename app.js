@@ -128,7 +128,20 @@ for (const button of frameButtons) {
       }
     }
     if (requestedProject !== project.id) return;
+    const oldSource = coverFrame.querySelector('picture img').currentSrc;
     coverFrame.replaceChildren(picture);
+    if (oldSource && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const backing = new Image();
+      backing.className = 'exposure-backing';
+      backing.alt = '';
+      backing.src = oldSource;
+      coverFrame.prepend(backing);
+      const reveal = picture.animate([
+        { clipPath: 'inset(0 100% 0 0)' },
+        { clipPath: 'inset(0 0 0 0)' }
+      ], { duration: 680, easing: 'cubic-bezier(.22,.7,.18,1)' });
+      reveal.finished.then(() => backing.remove(), () => backing.remove());
+    }
     coverDetail.dataset.project = project.id;
     coverDetail.querySelector('small').textContent = project.categoryLabel + ' · ' + project.area;
     coverDetail.querySelector('b').textContent = project.title;
