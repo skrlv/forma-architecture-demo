@@ -22,7 +22,7 @@ let dialogProjects = projects;
 function visibleProjects(){return projects.filter(project => activeFilter === 'all' || project.category === activeFilter);}
 function renderProjects(){
   const visible = visibleProjects();
-  grid.innerHTML = visible.map(project => `<article class="project-card"><button class="project-image" type="button" data-project="${project.id}" aria-label="Открыть проект: ${project.title}"><img src="./assets/${project.image}" alt="${project.alt}" width="1200" height="900" loading="lazy"><span class="project-arrow" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#ne"/></svg></span></button><div class="project-card-header"><h3><button type="button" data-project="${project.id}">${project.title}</button></h3><span class="project-year">${project.year}</span></div><p class="project-meta"><span>${project.categoryLabel}</span><span>${project.area}</span><span>Концепт</span></p></article>`).join('');
+  grid.innerHTML = visible.map(project => `<article class="project-card"><button class="project-image" type="button" data-project="${project.id}" aria-label="Открыть проект: ${project.title}"><img src="./assets/${project.image}" alt="${project.alt}" width="1200" height="900" loading="lazy"><span class="project-arrow" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#ne"/></svg></span></button><div class="project-card-header"><h3><button type="button" data-project="${project.id}">${project.title}</button></h3><span class="project-year">${project.year}</span></div><p class="project-meta"><span>${project.categoryLabel}</span><span>${project.area}</span><span>Концепт</span></p><p class="arch-materials">${project.material}</p></article>`).join('');
   count.textContent = `Показано ${visible.length} ${visible.length === 1 ? 'проект' : visible.length < 5 ? 'проекта' : 'проектов'}`;
 }
 filters.forEach(button => button.addEventListener('click',()=>{
@@ -103,3 +103,35 @@ function scheduleProgress() { if (!progressFrame) progressFrame = requestAnimati
 window.addEventListener('scroll', scheduleProgress, { passive: true });
 window.addEventListener('resize', scheduleProgress);
 updateProgress();
+
+const coverFrame = document.querySelector('.architecture-feature');
+const originalPicture = coverFrame.querySelector('picture');
+const coverDetail = document.querySelector('.drawing-project');
+const frameButtons = [...document.querySelectorAll('[data-frame]')];
+let requestedProject = coverDetail.dataset.project;
+for (const button of frameButtons) {
+  button.addEventListener('click', async () => {
+    requestedProject = button.dataset.frame;
+    const project = projects.find(item => item.id === button.dataset.frame);
+    if (!project || coverDetail.dataset.project === project.id) return;
+    let picture = originalPicture;
+    if (project.id !== frameButtons[0].dataset.frame) {
+      picture = document.createElement('picture');
+      const photo = new Image();
+      photo.src = './assets/' + project.image;
+      photo.alt = project.alt;
+      picture.append(photo);
+      try {
+        await photo.decode();
+      } catch {
+        return;
+      }
+    }
+    if (requestedProject !== project.id) return;
+    coverFrame.replaceChildren(picture);
+    coverDetail.dataset.project = project.id;
+    coverDetail.querySelector('small').textContent = project.categoryLabel + ' · ' + project.area;
+    coverDetail.querySelector('b').textContent = project.title;
+    frameButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  });
+}
