@@ -181,3 +181,22 @@ body { font-family: Onest, Arial, sans-serif; }
 }
 
 html:has(:focus-visible) { scroll-behavior: auto; }
+
+/* Interactive model composition */
+.architecture-cover { display:grid; grid-template-columns:minmax(0,.81fr) minmax(0,1.19fr);gap:clamp(20px,4vw,64px); align-items:stretch; min-height:0; padding:clamp(20px,3vw,54px) 4.4% clamp(26px,3.8vw,58px); }
+.architecture-heading { display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(20px,3.1vw,52px);padding-block:14px; }
+.architecture-heading h1 {font-size:clamp(58px,5.1vw,88px);line-height:.95;letter-spacing:-.067em;}
+.architecture-index {max-width:35ch;}
+.architecture-heading .drawing-project {display:flex;align-items:center;gap:14px;position:static;width:auto;max-width:100%;min-width:0;padding:8px 12px 8px 0;background:transparent;border-block:1px solid #c7c4b8;margin-top:auto;}
+.drawing-project img {width:64px;height:48px;object-fit:cover;}
+.architecture-heading .drawing-project svg {margin-left:5px;}
+.scene-forma { --scene-paper:#e4e0d6; min-height:clamp(455px,67svh,710px) !important; }
+@media(max-width:760px) {
+ .architecture-cover { grid-template-columns:1fr;gap:16px;padding:22px 5% 24px; }
+ .architecture-heading { display:grid;grid-template-columns:1fr;gap:13px;padding:0;}
+ .architecture-heading h1 {font-size:clamp(45px,11vw,72px);}
+ .architecture-index {max-width:48ch;} .architecture-index p {margin:0 0 8px;}
+ .architecture-heading .drawing-project {order:3;font-size:13px;margin:0;padding:4px 8px 4px 0;justify-self:start;border-bottom:0;}
+ .drawing-project img {width:45px;height:34px;} .architecture-heading .drawing-project small {display:none;}
+ .scene-forma {min-height:clamp(300px,78vw,500px) !important;}
+}
