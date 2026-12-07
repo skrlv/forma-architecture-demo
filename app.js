@@ -19,34 +19,10 @@ let currentProject = 0;
 let dialogTrigger = null;
 let dialogProjects = projects;
 
-const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-const runningAnimations = new Set();
-function animateElement(element, keyframes, options) {
-  if (motionPreference.matches || !element.animate) return;
-  const animation = element.animate(keyframes, options);
-  runningAnimations.add(animation);
-  animation.finished.then(() => runningAnimations.delete(animation), () => runningAnimations.delete(animation));
-}
-const revealObserver = !motionPreference.matches && 'IntersectionObserver' in window
-  ? new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        revealObserver.unobserve(entry.target);
-        if (entry.target.isConnected) animateElement(entry.target, [{ opacity: .65, transform: 'translateY(18px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 680, easing: 'cubic-bezier(.22,1,.36,1)' });
-      }
-    }, { threshold: .12 })
-  : null;
-function observeReveals(elements) { elements.forEach(element => revealObserver?.observe(element)); }
-motionPreference.addEventListener('change', event => {
-  if (event.matches) { runningAnimations.forEach(animation => animation.cancel()); runningAnimations.clear(); revealObserver?.disconnect(); }
-});
-
 function visibleProjects(){return projects.filter(project => activeFilter === 'all' || project.category === activeFilter);}
 function renderProjects(){
   const visible = visibleProjects();
-  grid.querySelectorAll('.project-card').forEach(card => revealObserver?.unobserve(card));
   grid.innerHTML = visible.map(project => `<article class="project-card"><button class="project-image" type="button" data-project="${project.id}" aria-label="Открыть проект: ${project.title}"><img src="./assets/${project.image}" alt="${project.alt}" width="1200" height="900" loading="lazy"><span class="project-arrow" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#ne"/></svg></span></button><div class="project-card-header"><h3><button type="button" data-project="${project.id}">${project.title}</button></h3><span class="project-year">${project.year}</span></div><p class="project-meta"><span>${project.categoryLabel}</span><span>${project.area}</span><span>Концепт</span></p></article>`).join('');
-  observeReveals(grid.querySelectorAll('.project-card'));
   count.textContent = `Показано ${visible.length} ${visible.length === 1 ? 'проект' : visible.length < 5 ? 'проекта' : 'проектов'}`;
 }
 filters.forEach(button => button.addEventListener('click',()=>{
@@ -60,10 +36,10 @@ function renderDialog(){
   document.querySelector('#dialog-index').textContent = `${String(currentProject + 1).padStart(2,'0')} / ${String(dialogProjects.length).padStart(2,'0')}`;
   dialog.scrollTop = 0;
 }
-grid.addEventListener('click',event=>{
+document.querySelector('main').addEventListener('click',event=>{
   const trigger = event.target.closest('[data-project]');
   if(!trigger)return;
-  dialogProjects = visibleProjects();
+  dialogProjects = grid.contains(trigger) ? visibleProjects() : projects;
   currentProject = dialogProjects.findIndex(project=>project.id===trigger.dataset.project);
   if (currentProject < 0) return;
   dialogTrigger = trigger;
@@ -116,10 +92,6 @@ document.querySelector('.download-brief').addEventListener('click',()=>{
 renderProjects();
 
 
-// Animate only elements entering the viewport; all content remains visible without JavaScript.
-observeReveals(document.querySelectorAll('.intro-content, .section-heading, .manifesto-text, .principle, .process-list details, .brief-grid, .footer-top'));
-animateElement(document.querySelector('.hero-copy'), [{ opacity: .75, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 800, easing: 'cubic-bezier(.22,1,.36,1)' });
-animateElement(document.querySelector('.hero-photo'), [{ opacity: .8, transform: 'translateY(18px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 1000, easing: 'cubic-bezier(.22,1,.36,1)' });
 const progress = document.querySelector('.reading-progress');
 let progressFrame = 0;
 function updateProgress() {
