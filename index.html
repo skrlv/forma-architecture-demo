@@ -33,7 +33,10 @@
       </div>
     </div>
     <div class="architecture-feature">
-      <img src="assets/architecture-920.webp" srcset="assets/architecture-540.webp 540w, assets/architecture-920.webp 920w, assets/architecture-1360.webp 1360w, assets/architecture-1800.webp 1800w" sizes="92vw" alt="Двухэтажный дом «Тихая геометрия» с освещённой террасой и деревом во дворе" width="1800" height="1200" fetchpriority="high">
+      <picture>
+        <source media="(max-width: 540px) and (max-aspect-ratio: 3/4)" srcset="assets/architecture-portrait-480.webp 480w, assets/architecture-portrait-680.webp 680w, assets/architecture-portrait-996.webp 996w" sizes="max(88vw, calc(83svh - 235px))">
+        <img src="assets/architecture-920.webp" srcset="assets/architecture-540.webp 540w, assets/architecture-920.webp 920w, assets/architecture-1360.webp 1360w, assets/architecture-1800.webp 1800w" sizes="92vw" alt="Двухэтажный дом «Тихая геометрия» с освещённой террасой и деревом во дворе" width="1800" height="1200" fetchpriority="high">
+      </picture>
       <button class="drawing-project" type="button" data-project="quiet-geometry">
         <span>Тихая геометрия<small>Частный дом · 240 м²</small></span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="./assets/ui-icons.svg#ne"/></svg>
       </button>

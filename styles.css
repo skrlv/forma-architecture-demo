@@ -138,7 +138,8 @@ body { font-family: Onest, Arial, sans-serif; }
 .architecture-index a, .drawing-project { display: inline-flex; align-items: center; gap: 24px; min-height: 44px; }
 .architecture-index a { border-bottom: 1px solid currentColor; font-weight: 550; }
 .architecture-feature { position: relative; overflow: hidden; background: #444738; }
-.architecture-feature > img { width: 100%; height: clamp(345px, calc(100svh - 350px), 700px); object-fit: cover; object-position: 50% 56%; display: block; }
+.architecture-feature > picture { display: contents; }
+.architecture-feature picture > img { width: 100%; height: clamp(345px, calc(100svh - 350px), 700px); object-fit: cover; object-position: 50% 56%; display: block; }
 .drawing-project { position: absolute; bottom: 0; right: 0; justify-content: space-between; min-width: min(300px,90%); border: none; background: #f3f0e8; color: #201f1b; padding: 14px 20px; text-align: left; }
 .drawing-project span { font-weight: 550; font-size: 21px; line-height: 1.18; }
 .drawing-project small { display: block; font-weight: 400; color: #58574f; margin-top: 4px; font-size: 13px; }
@@ -164,7 +165,7 @@ body { font-family: Onest, Arial, sans-serif; }
   .architecture-heading h1 { font-size: clamp(41px, 10.9vw, 74px); line-height: .99; }
   .architecture-index { margin-top: 15px; max-width: 40ch; }
   .architecture-index p { margin-bottom: 1px; }
-  .architecture-feature > img { height: clamp(260px, 82vw, 410px); object-position: 57% center; }
+  .architecture-feature picture > img { height: clamp(260px, 82vw, 410px); object-position: 57% center; }
   .drawing-project { min-width: 0; width: 76%; padding: 11px 14px; }
   .drawing-project span { font-size: 18px; }
 }
@@ -176,5 +177,7 @@ body { font-family: Onest, Arial, sans-serif; }
 @media (max-width: 700px) {
   .architecture-cover { display: flex; flex-direction: column; min-height: calc(100svh - 68px); }
   .architecture-feature { flex: 1; min-height: 245px; }
-  .architecture-feature > img { position: absolute; inset: 0; height: 100%; }
+  .architecture-feature picture > img { position: absolute; inset: 0; height: 100%; }
 }
+
+html:has(:focus-visible) { scroll-behavior: auto; }
