@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="./styles.css?v=2728985d6">
   <script src="./app.js?v=b75b5b30a" defer></script>
   <link rel="stylesheet" href="assets/editorial.css?v=a4d0610aa">
+<link rel="stylesheet" href="assets/scroll-story.css?v=66a43437aa">
+  <script defer src="assets/scroll-story.js?v=32f9e81ca0"></script>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -45,6 +47,21 @@
         <button type="button" data-frame="light-balance" aria-pressed="false"><img src="assets/residence.jpg" loading="lazy" alt="" width="104" height="68"><b><span>02</span> Интерьер</b></button>
         <button type="button" data-frame="urban-pause" aria-pressed="false"><img src="assets/concrete.jpg" loading="lazy" alt="" width="104" height="68"><b><span>03</span> Павильон</b></button>
       </nav>
+    </div>
+  </section>
+  <section class="scroll-story" id="scroll-story" aria-labelledby="story-label">
+    <div class="story-stage">
+      <h2 class="story-label" id="story-label">Архитектурный разрез</h2>
+      <div class="story-deck">
+      <figure class="story-shot">
+        <div class="story-photo"><img src="assets/architecture-1360.webp" srcset="assets/architecture-540.webp 540w, assets/architecture-1360.webp 1360w" sizes="(max-width: 700px) 94vw, (max-width: 1500px) 80vw, 1440px" width="1360" height="907" alt="Дом с открытой террасой под кроной дерева" loading="lazy" decoding="async" /></div>
+        <figcaption class="story-words"><h3 class="story-title">Снаружи</h3><p>Тёмный фасад обрамляет светлую террасу.</p></figcaption>
+      </figure>
+      <figure class="story-shot">
+        <div class="story-photo"><img src="assets/interior.jpg" width="1200" height="900" alt="Кресла у большого окна в светлой гостиной" loading="lazy" decoding="async" /></div>
+        <figcaption class="story-words"><h3 class="story-title">Внутри</h3><p>Свет из окна очерчивает место для кресел и низкого стола.</p></figcaption>
+      </figure>
+      </div>
     </div>
   </section>
   <section class="intro section-wrap" id="approach" aria-labelledby="intro-title">
